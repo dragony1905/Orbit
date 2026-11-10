@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBİT — Ücretsiz halka bulmaca oyunu | Orbit Spinner</title>
+<meta name="description" content="ORBİT: üç halkayı döndür, aynı renkteki üç küreyi buluştur. Ücretsiz bulmaca oyunu — Android, Windows, iPhone ve tarayıcıda oyna. 60 bölüm, günün bulmacası, düello ve bulut kaydı.">
+<link rel="canonical" href="https://orbitspinner.com/">
+<meta name="theme-color" content="#F3F1EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orbitspinner.com/">
+<meta property="og:title" content="ORBİT — Halkaları döndür, aynı renkleri buluştur">
+<meta property="og:description" content="Ücretsiz bulmaca oyunu. Android, Windows, iPhone ve tarayıcıda oyna.">
+<meta property="og:image" content="https://orbitspinner.com/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "ORBİT",
+  "alternateName": ["ORBIT", "Orbit Spinner"],
+  "url": "https://orbitspinner.com/",
+  "image": "https://orbitspinner.com/banner.jpg",
+  "description": "Üç halkayı döndürüp aynı renkteki küreleri buluşturduğun ücretsiz bulmaca oyunu.",
+  "genre": "Puzzle",
+  "gamePlatform": ["Android", "Windows", "iOS", "Web browser"],
+  "inLanguage": ["tr", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F3F1EC; --card:#FFFFFF; --ink:#292B30; --muted:#62635E; --line:#E3E0D8;
+    --accent:#C2410C; --accent-ink:#FFFFFF; --blue:#3D9BF0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#16171A; --card:#202227; --ink:#F1EFEA; --muted:#A3A39D; --line:#2E3036; --accent:#FF7A45; --accent-ink:#16171A; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:10px}
+  header .logo{font-weight:800;letter-spacing:.06em;font-size:20px}
+  header nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+  header nav a{text-decoration:none;color:var(--muted)}
+  header nav a:hover{color:var(--ink)}
+
+  .hero{display:grid;gap:28px;align-items:center;padding:28px 0 40px}
+  @media(min-width:820px){.hero{grid-template-columns:1.05fr 1fr;padding:48px 0 56px}}
+  h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 26px;max-width:34em}
+  .rings{width:100%;max-width:420px;justify-self:center}
+
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;
+    font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;
+    box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .btn small{display:block;font-weight:500;opacity:.75;font-size:12px;line-height:1.1}
+  .btn:active{transform:translateY(1px)}
+
+  section{padding:36px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 18px;letter-spacing:-.01em}
+  .shots img{width:100%;height:auto;border-radius:18px;display:block}
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:920px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card b{display:block;margin-bottom:4px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  .dl{display:grid;gap:14px}
+  @media(min-width:820px){.dl{grid-template-columns:repeat(3,1fr)}}
+  .dl .card ol,.dl .card ul{margin:10px 0 14px;padding-left:20px;color:var(--muted);font-size:15px}
+  .dl .card .btn{width:100%;justify-content:center}
+
+  footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer a{color:var(--muted)}
+  .en{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><circle cx="32" cy="4" r="6" fill="#FF7A45"/><circle cx="50" cy="32" r="6" fill="#3D9BF0"/><circle cx="18" cy="45" r="6" fill="#F5C33B"/></svg>
+  <span class="logo">ORBİT</span>
+  <nav><a href="#ozellikler">Özellikler</a><a href="#indir">İndir</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Halkaları döndür,<br><span>aynı renkleri</span> buluştur.</h1>
+    <p class="lead">ORBİT, sakin ama düşündüren ücretsiz bir bulmaca oyunu. Sıradaki küreyi boş bir yuvaya koy; değen üç aynı renk patlar. Patlatamazsan tahtaya taş gelir — ustalık, doğru anda doğru halkayı çevirmekte.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://orbit-pocket-play.lovable.app">▶&nbsp; Tarayıcıda oyna</a>
+      <a class="btn" href="https://raw.githubusercontent.com/dragony1905/apk/main/ORBIT.apk"><span>🤖</span><span>Android<small>APK indir</small></span></a>
+      <a class="btn" href="https://raw.githubusercontent.com/dragony1905/apk/main/ORBIT-Setup.exe"><span>🪟</span><span>Windows<small>Kurulum indir</small></span></a>
+    </div>
+  </div>
+
+  <svg class="rings" viewBox="0 0 400 400" role="img" aria-label="ORBİT oyun tahtası: üç iç içe halka ve renkli küreler">
+    <g fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2">
+      <circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="70"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="40s" repeatCount="indefinite"/>
+      <circle cx="200" cy="30" r="15" fill="#FF7A45"/><circle cx="370" cy="200" r="15" fill="#3D9BF0"/>
+      <circle cx="80" cy="320" r="15" fill="#22A06B"/><circle cx="320" cy="320" r="15" fill="#F5C33B"/>
+      <circle cx="30" cy="200" r="15" fill="#9B8CFF"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="28s" repeatCount="indefinite"/>
+      <circle cx="200" cy="80" r="14" fill="#3D9BF0"/><circle cx="320" cy="200" r="14" fill="#FF7A45"/>
+      <circle cx="115" cy="285" r="14" fill="#F5C33B"/><circle cx="85" cy="165" r="14" fill="#8C8D88"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="18s" repeatCount="indefinite"/>
+      <circle cx="200" cy="130" r="13" fill="#22A06B"/><circle cx="260" cy="235" r="13" fill="#FF7A45"/><circle cx="140" cy="235" r="13" fill="#3D9BF0"/>
+    </g>
+    <circle cx="200" cy="200" r="30" fill="var(--card)" stroke="currentColor" stroke-opacity=".12"/>
+    <text x="200" y="207" text-anchor="middle" font-weight="800" font-size="20" fill="currentColor">+3</text>
+  </svg>
+</div>
+
+<section class="shots" aria-label="Ekran görüntüleri">
+  <img src="/ekranlar.jpg" width="1600" height="759" loading="lazy" alt="ORBİT ekran görüntüleri: klasik oyun, bulmaca modu, yıldız toplama, kendi bulmacan ve temalar">
+</section>
+
+<section id="ozellikler">
+  <h2>Neler var</h2>
+  <div class="grid">
+    <div class="card"><b>🧩 Bulmaca modu</b><p>60 bölüm, her bölümde 1–3 yıldız, ipucu ve hamle geri alma.</p></div>
+    <div class="card"><b>📅 Günün bulmacası</b><p>Herkese aynı bulmaca, seri sayacı ve son 14 günün arşivi.</p></div>
+    <div class="card"><b>✏️ Kendi bulmacan</b><p>Tahtayı kur, çöz ve kısa bir kodla arkadaşına gönder.</p></div>
+    <div class="card"><b>⚔️ Düello ve arkadaşlar</b><p>Arkadaş ekle, mesajlaş, aynı tahtada skor yarışı yap.</p></div>
+    <div class="card"><b>🏆 Sıralama ve başarımlar</b><p>Rekor ve bulmaca sıralamaları, günlük görevler, giriş serisi.</p></div>
+    <div class="card"><b>☁️ Bulut kaydı</b><p>Google ya da kullanıcı adıyla giriş yap, ilerlemen bütün cihazlarında.</p></div>
+  </div>
+</section>
+
+<section id="indir">
+  <h2>İndir ve oyna</h2>
+  <div class="dl">
+    <div class="card">
+      <b>🤖 Android</b>
+      <ol><li>APK dosyasını telefonda aç.</li><li>İstenirse “Bilinmeyen uygulamaları yükle” izni ver.</li><li>Play Protect uyarısında “Yine de yükle”ye dokun.</li></ol>
+      <a class="btn primary" href="https://raw.githubusercontent.com/dragony1905/apk/main/ORBIT.apk">ORBIT.apk indir</a>
+    </div>
+    <div class="card">
+      <b>🪟 Windows 10 / 11</b>
+      <ol><li>Kurulum dosyasını aç, yönetici izni gerekmez.</li><li>“Bilgisayarınız korundu” derse Ek bilgi → Yine de çalıştır.</li><li>Yeni sürüm çıkınca uygulama kendisi günceller.</li></ol>
+      <a class="btn primary" href="https://raw.githubusercontent.com/dragony1905/apk/main/ORBIT-Setup.exe">ORBIT-Setup.exe indir</a>
+    </div>
+    <div class="card">
+      <b>🍎 iPhone, iPad ve tarayıcı</b>
+      <ul><li>Safari'de aç → Paylaş → Ana Ekrana Ekle.</li><li>ORBİT uygulama gibi tam ekran açılır, internetsiz de oynanır.</li></ul>
+      <a class="btn primary" href="https://orbit-pocket-play.lovable.app">Tarayıcıda oyna</a>
+    </div>
+  </div>
+</section>
+
+<section lang="en">
+  <h2>🇬🇧 English</h2>
+  <p class="en"><b>ORBİT</b> is a free, calm but thoughtful puzzle game: rotate three rings and bring three spheres of the same color together. 60 puzzle levels, a daily puzzle, your own puzzles, duels with friends, leaderboards, themes and cloud save. Play on Android, Windows, iPhone or in your browser.</p>
+</section>
+</main>
+
+<footer>
+  ORBİT · Ücretsiz · Türkçe ve English ·
+  <a href="https://github.com/dragony1905/apk/releases">Sürüm notları</a> ·
+  <a href="https://github.com/dragony1905/apk/blob/main/GIZLILIK.md">Gizlilik</a>
+</footer>
+
+</div>
+</body>
+</html>
